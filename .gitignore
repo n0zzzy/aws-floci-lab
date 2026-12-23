@@ -1,0 +1,38 @@
+# ==============================================================================
+# Terraform & Infrastructure as Code (IaC) — NEVER COMMIT THESE!
+# ==============================================================================
+
+# Downloaded Terraform provider binaries (huge files, re-downloaded via `terraform init`)
+**/.terraform/*
+.terraform/
+
+# Terraform State files (CRITICAL SECURITY: may contain plaintext passwords/secrets & infra inventory)
+*.tfstate
+*.tfstate.*
+
+# Variable definition files (may contain sensitive values/credentials)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Crash logs & override files
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform CLI config & plan binaries (plan files can also leak secrets!)
+.terraformrc
+terraform.rc
+*.tfplan
+
+# ==============================================================================
+# Secrets, Environment & OS/IDE Noise
+# ==============================================================================
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
